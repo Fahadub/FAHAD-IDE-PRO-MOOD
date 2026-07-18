@@ -1,0 +1,24 @@
+{
+  "name": "fahad-ide-pro-mood",
+  "version": "1.0.0",
+  "description": "FAHAD IDE PRO MOOD — Autonomous AI development environment: agent mode, background agents, multi-language scaffolding, 3-stage verification — PRO MOOD Edition",
+  "main": "server.js",
+  "license": "MIT",
+  "keywords": ["ai", "agent", "autonomous", "coding-assistant", "ide", "llm"],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node --max-old-space-size=1024 server.js",
+    "dev": "node --max-old-space-size=1024 server.js",
+    "check": "node --check server.js",
+    "test": "node scripts/smoke-check.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "nodemailer": "^8.0.7"
+  }
+}

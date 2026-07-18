@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SeedOS | Universal Design Seed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-glow-primary {
+            box-shadow: 0 20px 40px -15px rgba(145, 71, 42, 0.12);
+        }
+        .soft-glow-secondary {
+            box-shadow: 0 20px 40px -15px rgba(82, 99, 74, 0.1);
+        }
+        .organic-gradient {
+            background: linear-gradient(135deg, #fff8f3 0%, #f4ede6 100%);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .font-serif {
+            font-family: 'Instrument Serif', serif;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#eee7e1",
+                        "secondary-fixed-dim": "#b9ccad",
+                        "on-background": "#1e1b17",
+                        "inverse-surface": "#33302c",
+                        "inverse-primary": "#ffb59b",
+                        "on-primary-fixed": "#380d00",
+                        "surface-container-highest": "#e8e1db",
+                        "surface-container": "#f4ede6",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#94492c",
+                        "secondary": "#52634a",
+                        "tertiary-fixed-dim": "#d6c4a7",
+                        "on-surface": "#1e1b17",
+                        "on-primary-fixed-variant": "#763217",
+                        "background": "#fff8f3",
+                        "tertiary-container": "#817359",
+                        "surface-bright": "#fff8f3",
+                        "tertiary-fixed": "#f3e0c2",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#faf2ec",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface": "#fff8f3",
+                        "on-tertiary-fixed-variant": "#51452f",
+                        "on-tertiary-fixed": "#241a07",
+                        "on-tertiary-container": "#fffbff",
+                        "secondary-container": "#d2e6c5",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#ffb59b",
+                        "on-secondary-container": "#56674e",
+                        "on-secondary-fixed": "#101f0b",
+                        "primary": "#91472a",
+                        "inverse-on-surface": "#f7efe9",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#54433d",
+                        "tertiary": "#685a42",
+                        "surface-dim": "#e0d9d3",
+                        "on-secondary-fixed-variant": "#3b4b33",
+                        "error-container": "#ffdad6",
+                        "outline": "#87736c",
+                        "on-primary-container": "#fffbff",
+                        "primary-fixed": "#ffdbcf",
+                        "primary-container": "#af5e3f",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#dac1b9",
+                        "surface-variant": "#e8e1db",
+                        "secondary-fixed": "#d5e8c8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/10 backdrop-blur-3xl border-b border-white/10 shadow-2xl">
+<nav class="flex items-center justify-between px-gutter h-20 max-w-container-max mx-auto">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">SeedOS</span>
+</div>
+<div class="hidden md:flex items-center gap-md">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Explorer</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Generators</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Workbench</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Vault</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined p-sm hover:bg-white/5 rounded-lg transition-all text-on-surface-variant" data-icon="search">search</button>
+<button class="material-symbols-outlined p-sm hover:bg-white/5 rounded-lg transition-all text-on-surface-variant" data-icon="notifications">notifications</button>
+<button class="bg-primary text-on-primary px-gutter py-sm rounded-full font-label-md hover:opacity-90 scale-95 active:scale-90 duration-200 transition-all shadow-md">New Project</button>
+</div>
+</nav>
+</header>
+<!-- Side Navigation (Suppressed for high-density canvas layout) -->
+<main class="pt-24 pb-xl px-gutter max-w-[1600px] mx-auto space-y-xl">
+<!-- Hero: Organic Intro -->
+<section class="flex flex-col md:flex-row gap-lg items-center">
+<div class="flex-1 space-y-md">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-sm uppercase tracking-widest">Global Ecosystem</span>
+<h1 class="font-serif text-8xl leading-none text-primary italic">Universal Design Seed</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg max-w-2xl">
+                    A high-density bio-digital design system where performance meets serenity. Experience 90+ distinct UI species cultivated with terracotta warmth and sage precision.
+                </p>
+<div class="flex gap-sm">
+<button class="bg-primary text-on-primary px-lg py-md rounded-full font-label-md transition-all hover:shadow-xl active:scale-95">Propagate Now</button>
+<button class="border border-outline-variant text-primary px-lg py-md rounded-full font-label-md transition-all hover:bg-surface-variant">View Taxonomy</button>
+</div>
+</div>
+<div class="flex-1 w-full aspect-square relative rounded-xl overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="An ethereal, abstract 3D render of organic pods and translucent membranes floating in a warm sand-colored void. The lighting is soft and golden, highlighting terracotta and sage green textures. The overall composition is balanced and serene, representing growth and digital biodiversity in a minimalist, luxury aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAalH59GWg-YP4JStV6bOqPhD42n1yUZG7tuMAFDEozO4RoVMXERUATTo5EOdq3EvVjYd5KCwEFmr06T6UeoKEvblhFDUEL8ubkh7U0Zeot0L2K9_lKB9enmLy4MUDIznKlVjWURHd_2bWCiVzRiTcTRHe0o6C6-qrZ3YpMmE9pE-YwrdgtKkBRKQn97f14oVxVs-m35WXPvS-1YO2OeQkDarmS5n-FIQs92T2Q5dCgakNdaXj2BG_HJgiCv_U9knG8qKShMu3Dgeg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+</div>
+</section>
+<!-- UI Biodiversity Section: The 90+ Elements Canvas -->
+<section class="space-y-lg">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-serif text-5xl text-on-surface">UI Biodiversity</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">90+ distinct atoms, molecules, and organisms</p>
+</div>
+<div class="flex gap-base">
+<button class="p-base bg-surface-container rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-base bg-surface-container rounded-full hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined" data-icon="reorder">reorder</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- 1. Color Variations Grid (12-24 elements) -->
+<div class="lg:col-span-4 space-y-sm bg-surface-container-low p-md rounded-xl border border-outline-variant/30">
+<h3 class="font-label-md uppercase tracking-widest text-primary mb-sm">Chromatics</h3>
+<div class="grid grid-cols-4 gap-2">
+<!-- Iterative Color Palette -->
+<div class="h-16 rounded-lg bg-primary flex items-center justify-center text-white text-[10px] shadow-sm">P</div>
+<div class="h-16 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container text-[10px] shadow-sm">PC</div>
+<div class="h-16 rounded-lg bg-secondary flex items-center justify-center text-white text-[10px] shadow-sm">S</div>
+<div class="h-16 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container text-[10px] shadow-sm">SC</div>
+<div class="h-16 rounded-lg bg-tertiary flex items-center justify-center text-white text-[10px] shadow-sm">T</div>
+<div class="h-16 rounded-lg bg-tertiary-container flex items-center justify-center text-white text-[10px] shadow-sm">TC</div>
+<div class="h-16 rounded-lg bg-surface-variant flex items-center justify-center text-on-surface-variant text-[10px] shadow-sm">SV</div>
+<div class="h-16 rounded-lg bg-outline flex items-center justify-center text-white text-[10px] shadow-sm">OT</div>
+<div class="h-12 rounded-lg bg-[#b9ccad] shadow-sm"></div>
+<div class="h-12 rounded-lg bg-[#f3e0c2] shadow-sm"></div>
+<div class="h-12 rounded-lg bg-[#ffdbcf] shadow-sm"></div>
+<div class="h-12 rounded-lg bg-[#af5e3f] shadow-sm"></div>
+<div class="h-8 rounded-full bg-[#94492c]"></div>
+<div class="h-8 rounded-full bg-[#52634a]"></div>
+<div class="h-8 rounded-full bg-[#685a42]"></div>
+<div class="h-8 rounded-full bg-[#87736c]"></div>
+</div>
+<p class="text-[11px] font-label-sm text-on-surface-variant mt-sm">Dynamic palette generated from earth-tone seeds.</p>
+</div>
+<!-- 2. Typography Showcase (6-10 elements) -->
+<div class="lg:col-span-8 flex flex-col justify-between bg-surface-container-highest p-md rounded-xl">
+<div class="space-y-xs">
+<h3 class="font-label-md uppercase tracking-widest text-primary">Typography Taxonomy</h3>
+<p class="font-serif text-6xl text-on-surface leading-tight">Organic Serif Headers</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg">
+                            The juxtaposition of <span class="font-bold">Instrument Serif</span> against <span class="tracking-tight text-sm uppercase font-black">Plus Jakarta Sans</span> creates a rhythmic tension between classic elegance and modern digital performance.
+                        </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md pt-md">
+<div class="border-t border-outline-variant pt-xs"><span class="text-3xl font-serif">Aa</span><br/><span class="text-[10px] uppercase tracking-tighter">Serif Bold</span></div>
+<div class="border-t border-outline-variant pt-xs"><span class="text-3xl font-light italic font-serif">Aa</span><br/><span class="text-[10px] uppercase tracking-tighter">Serif Light Italic</span></div>
+<div class="border-t border-outline-variant pt-xs"><span class="text-3xl font-black">Aa</span><br/><span class="text-[10px] uppercase tracking-tighter">Sans Black</span></div>
+<div class="border-t border-outline-variant pt-xs"><span class="text-3xl font-mono">Aa</span><br/><span class="text-[10px] uppercase tracking-tighter">Code Mono</span></div>
+</div>
+</div>
+<!-- 3. Depth & Shadows Gallery (12+ elements) -->
+<div class="lg:col-span-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-md">
+<!-- Layer 0 -->
+<div class="p-md rounded-lg bg-surface border border-outline-variant shadow-none transition-all hover:shadow-lg flex flex-col items-center justify-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary/10"></div>
+<span class="text-[10px] font-bold">L0 Flat</span>
+</div>
+<!-- Layer 1 -->
+<div class="p-md rounded-lg bg-surface shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary/20"></div>
+<span class="text-[10px] font-bold">L1 Ambient</span>
+</div>
+<!-- Layer 2 -->
+<div class="p-md rounded-xl bg-surface shadow-md hover:shadow-lg transition-all flex flex-col items-center justify-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary/40"></div>
+<span class="text-[10px] font-bold">L2 Hover</span>
+</div>
+<!-- Layer 3 -->
+<div class="p-md rounded-2xl bg-surface shadow-lg hover:shadow-xl transition-all flex flex-col items-center justify-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary/60"></div>
+<span class="text-[10px] font-bold">L3 Float</span>
+</div>
+<!-- Inset -->
+<div class="p-md rounded-xl bg-surface-container inset-shadow-sm flex flex-col items-center justify-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-white/40 shadow-inner"></div>
+<span class="text-[10px] font-bold">L4 Inset</span>
+</div>
+<!-- Tinted Glow -->
+<div class="p-md rounded-xl bg-primary text-white soft-glow-primary flex flex-col items-center justify-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-white/20"></div>
+<span class="text-[10px] font-bold">L5 Glow</span>
+</div>
+</div>
+<!-- 4. Mindful Dashboard Widgets (15+ elements) -->
+<div class="lg:col-span-6 space-y-md">
+<div class="bg-white p-lg rounded-xl soft-glow-secondary border border-outline-variant/20">
+<div class="flex justify-between mb-md">
+<h4 class="font-headline-md text-headline-md text-secondary">Growth Metrics</h4>
+<span class="material-symbols-outlined text-secondary" data-icon="auto_graph">auto_graph</span>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center gap-sm">
+<div class="flex-1 h-2 bg-secondary-container rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-secondary rounded-full"></div>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">75%</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex-1 h-2 bg-secondary-container rounded-full overflow-hidden">
+<div class="w-1/2 h-full bg-secondary rounded-full"></div>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">50%</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="flex-1 h-2 bg-secondary-container rounded-full overflow-hidden">
+<div class="w-1/4 h-full bg-secondary rounded-full"></div>
+</div>
+<span class="text-label-sm font-label-sm text-secondary">25%</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-sm mt-lg">
+<div class="text-center p-sm bg-surface-container rounded-lg">
+<span class="block text-xl font-bold">124</span>
+<span class="text-[9px] uppercase font-bold text-on-surface-variant">Species</span>
+</div>
+<div class="text-center p-sm bg-surface-container rounded-lg">
+<span class="block text-xl font-bold">12.8k</span>
+<span class="text-[9px] uppercase font-bold text-on-surface-variant">Views</span>
+</div>
+<div class="text-center p-sm bg-surface-container rounded-lg">
+<span class="block text-xl font-bold">0.4s</span>
+<span class="text-[9px] uppercase font-bold text-on-surface-variant">Latency</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Natural Forms (15+ elements) -->
+<div class="lg:col-span-6 bg-surface-container p-lg rounded-xl">
+<h3 class="font-headline-sm text-headline-sm mb-md">Propagation Form</h3>
+<form class="space-y-sm" onsubmit="return false;">
+<div class="space-y-1">
+<label class="text-label-sm font-label-sm text-on-surface-variant ml-sm">Project Name</label>
+<input class="w-full bg-surface border-outline-variant/30 rounded-full px-md py-sm focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none" placeholder="E.g. Mossy Hollow" type="text"/>
+</div>
+<div class="flex gap-sm">
+<div class="flex-1 space-y-1">
+<label class="text-label-sm font-label-sm text-on-surface-variant ml-sm">Phylum</label>
+<select class="w-full bg-surface border-outline-variant/30 rounded-full px-md py-sm focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none">
+<option>Digital Flora</option>
+<option>Algorithmic Fungi</option>
+</select>
+</div>
+<div class="flex-1 space-y-1">
+<label class="text-label-sm font-label-sm text-on-surface-variant ml-sm">Humidity</label>
+<input class="w-full h-2 bg-secondary-container rounded-lg appearance-none cursor-pointer accent-secondary mt-md" type="range"/>
+</div>
+</div>
+<div class="flex items-center gap-sm py-sm">
+<input class="w-5 h-5 rounded-md text-secondary focus:ring-secondary border-outline-variant/30 bg-surface" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant">Allow automatic pollination</span>
+</div>
+<div class="flex gap-sm pt-sm">
+<div class="px-md py-xs rounded-full border border-secondary text-secondary text-sm cursor-pointer hover:bg-secondary hover:text-white transition-all">Eco-mode</div>
+<div class="px-md py-xs rounded-full bg-secondary text-white text-sm cursor-pointer shadow-md">Performance</div>
+<div class="px-md py-xs rounded-full border border-secondary/20 text-secondary/50 text-sm cursor-pointer">Draft</div>
+</div>
+<button class="w-full bg-secondary text-white py-md rounded-full font-bold mt-md shadow-lg hover:shadow-xl hover:opacity-90 transition-all">Plant Seed</button>
+</form>
+</div>
+<!-- 6. Eco-commerce Elements (20+ elements) -->
+<div class="lg:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Product Card 1 -->
+<div class="bg-white rounded-xl overflow-hidden group border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all">
+<div class="h-64 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A macro photograph of a sustainable terracotta plant pot with intricate organic carvings. The background is a soft-focus sage green garden. Lighting is warm afternoon sunlight filtering through leaves. High-end lifestyle product photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDUNa820-T39FwTyG-SsFSv9zYiwaq33qVxRwiOr6LsKRdKmKQbD2nuxIHadtq-VJzSQr5FxSZLfaDMl2Su7ZklSc2XRDQKSQQ2Ps3yzdna-k6tQwz_Jm8jir_ttGU5d2dr5N1FHpDlfhF3uaOoscUyfY1wkJHwThctyv7NK0PXm9EW3QzQDDOuEF0ehZV6i2cAkaMLd-8VnTuu_1ModPTwJL7uPDKavt2W_XLHdOcP_PxpMigbhEnUfbKrtaTOMgWvaSq9yxeHXNA')"></div>
+<span class="absolute top-md right-md bg-white/90 backdrop-blur-sm px-sm py-xs rounded-full text-[10px] font-black uppercase text-primary">New Arrival</span>
+</div>
+<div class="p-md space-y-xs">
+<div class="flex justify-between items-center">
+<h5 class="font-bold text-lg">Pygmy Earthware</h5>
+<span class="text-secondary font-bold">$42.00</span>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-1">Ethically sourced minerals from the High Plains.</p>
+<div class="flex items-center gap-sm pt-sm">
+<div class="flex gap-xs">
+<span class="w-4 h-4 rounded-full bg-primary border border-white"></span>
+<span class="w-4 h-4 rounded-full bg-secondary border border-white"></span>
+<span class="w-4 h-4 rounded-full bg-tertiary border border-white"></span>
+</div>
+<div class="flex-1"></div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="favorite">favorite</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary" data-icon="shopping_cart">shopping_cart</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden group border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all">
+<div class="h-64 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Close-up of a high-tech linen fabric with visible weave, dyed in a natural terracotta color. Beside it is a smart device showing a simple, elegant UI for humidity monitoring. Bright, clean, airy lighting, product studio photography for a luxury wellness brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrkg64wYFs7fWflzMwau2lwzWQ8R4AdnoM8_mhbhMSiGVUXthVpEwDPZRw1zcYISHhE0o_Th4-bvNGUJeFP6c1DDKvB8gAfPCiepkfxzwlFP7q6AKRKs8NkmfIPRvpkFnnLatNbYv4Ebh85FcdYw7u_ECf4nHjJmtQmO4i35tIAgw-l0A--frp2cwicvmx9vCuPxo5dPr3079hVCBrw4-k5DAB-gvYbLDzmi78Oce80n6akhxLJqNHi9m5aFfRH_JfAZUu7Wxfyvc')"></div>
+<span class="absolute top-md right-md bg-secondary text-white px-sm py-xs rounded-full text-[10px] font-black uppercase">-20% Sale</span>
+</div>
+<div class="p-md space-y-xs">
+<div class="flex justify-between items-center">
+<h5 class="font-bold text-lg">Linen Smart-Shroud</h5>
+<span class="text-secondary font-bold">$89.00</span>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-1">Responsive thermoregulation for mindful sleep.</p>
+<div class="flex items-center gap-sm pt-sm">
+<div class="flex gap-xs">
+<span class="w-4 h-4 rounded-full bg-[#eee7e1] border border-white"></span>
+<span class="w-4 h-4 rounded-full bg-[#f4ede6] border border-white"></span>
+</div>
+<div class="flex-1"></div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="favorite">favorite</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-secondary" data-icon="shopping_cart">shopping_cart</button>
+</div>
+</div>
+</div>
+<!-- Interactive UI Element Wall -->
+<div class="bg-surface-container-high p-md rounded-xl space-y-md">
+<h4 class="font-label-md uppercase text-on-surface-variant">Fluid Interactions</h4>
+<div class="flex flex-wrap gap-sm">
+<!-- Toggle -->
+<div class="w-12 h-6 bg-secondary rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full ml-auto"></div>
+</div>
+<!-- Tags -->
+<span class="px-md py-xs bg-white rounded-full border border-outline-variant text-[10px] font-bold">BIOME</span>
+<span class="px-md py-xs bg-primary/10 text-primary rounded-full text-[10px] font-bold">HOT</span>
+<span class="px-md py-xs bg-secondary/10 text-secondary rounded-full text-[10px] font-bold">CALM</span>
+<!-- Avatars -->
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-high bg-primary-fixed"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-high bg-secondary-fixed"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-high bg-tertiary-fixed"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-high bg-surface-variant flex items-center justify-center text-[10px] font-bold">+9</div>
+</div>
+<!-- Mini Graph -->
+<div class="flex items-end gap-1 h-8">
+<div class="w-2 h-4 bg-primary/30 rounded-t-sm"></div>
+<div class="w-2 h-6 bg-primary/50 rounded-t-sm"></div>
+<div class="w-2 h-8 bg-primary rounded-t-sm"></div>
+<div class="w-2 h-5 bg-primary/40 rounded-t-sm"></div>
+</div>
+<!-- More Micro Elements -->
+<div class="material-symbols-outlined text-primary text-xl" data-icon="eco">eco</div>
+<div class="material-symbols-outlined text-secondary text-xl" data-icon="water_drop">water_drop</div>
+<div class="material-symbols-outlined text-tertiary text-xl" data-icon="air">air</div>
+<div class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="filter_vintage">filter_vintage</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Propagation -->
+<section class="bg-primary-container p-xl rounded-xl text-on-primary-container relative overflow-hidden">
+<div class="relative z-10 max-w-2xl mx-auto text-center space-y-md">
+<h3 class="font-serif text-6xl italic">Stay Cultivated</h3>
+<p class="font-body-lg text-body-lg opacity-90">Join our weekly digest of organic design trends, algorithmic art, and sustainable UI patterns.</p>
+<div class="flex bg-white/20 backdrop-blur-md rounded-full p-1 border border-white/30">
+<input class="flex-1 bg-transparent border-none focus:ring-0 px-md py-sm text-white placeholder:text-white/60 outline-none" placeholder="Your fertile email..." type="email"/>
+<button class="bg-white text-primary px-lg py-sm rounded-full font-bold hover:bg-opacity-90 transition-all">Sow</button>
+</div>
+</div>
+<!-- Decorative Elements -->
+<div class="absolute -bottom-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -top-10 -left-10 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="relative w-full py-xl bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="grid grid-cols-1 md:grid-cols-2 px-gutter items-center max-w-container-max mx-auto">
+<div class="space-y-sm">
+<span class="font-headline-sm text-headline-sm text-primary">SeedOS</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 AI Seed Platform. Powered by Neural Design Engines.</p>
+</div>
+<div class="flex flex-wrap md:justify-end gap-md mt-lg md:mt-0">
+<a class="text-on-surface-variant hover:text-tertiary transition-colors font-label-sm text-label-sm" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors font-label-sm text-label-sm" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors font-label-sm text-label-sm" href="#">API Docs</a>
+<a class="text-on-surface-variant hover:text-tertiary transition-colors font-label-sm text-label-sm" href="#">Changelog</a>
+</div>
+</div>
+</footer>
+<!-- FAB for Interaction -->
+<div class="fixed bottom-gutter right-gutter z-50">
+<button class="w-16 h-16 rounded-full bg-secondary text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group overflow-hidden">
+<span class="material-symbols-outlined transition-transform duration-500 group-hover:rotate-180" data-icon="add">add</span>
+</button>
+</div>
+<script>
+        // Micro-interactions and effects
+        document.querySelectorAll('.group').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                // Potential hover logic
+            });
+        });
+
+        // Simple smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initialize any tooltips or popovers if necessary
+    </script>
+</body></html>

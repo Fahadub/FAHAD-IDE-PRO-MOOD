@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Secrets — NEVER commit
+.env
+
+# Logs
+logs/
+*.log
+server_run.log
+
+# User workspaces (private projects)
+workspaces/*
+!workspaces/workspace/
+workspaces/workspace/*
+!workspaces/workspace/.gitkeep
+
+# Background agent session files
+.agent_bg_*.jsonl
+
+# Archives & temp
+*.rar
+*.zip
+.temp_*
+test_health.txt
+
+# OS junk
+Thumbs.db
+.DS_Store
